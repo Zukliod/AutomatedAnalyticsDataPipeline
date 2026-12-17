@@ -20,8 +20,10 @@ The service listens on port `8080` by default; set `PORT` to change it. Send
 either a JSON object/array or a multipart upload with a `file` field:
 
 ```sh
+AUTH_SCHEME="Bearer"
 curl -X POST http://localhost:8080/ingest \
   -H 'Content-Type: application/json' \
+  -H "Authorization: ${AUTH_SCHEME} ${INGEST_API_TOKEN}" \
   --data '[{"customer":"Ada","amount":12},{"customer":"Lin","amount":8}]'
 ```
 

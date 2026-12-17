@@ -111,6 +111,12 @@ class IngestionTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 400)
 
+    def test_invalid_json_does_not_expose_parser_details(self):
+        response = self.client.post("/ingest", data=b"{", content_type="application/json")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_json(), {"error": "invalid JSON input"})
+
     def test_health_endpoint(self):
         response = self.client.get("/health")
 

@@ -39,8 +39,8 @@ def _read_records(payload, file_format):
     if file_format == "json":
         try:
             parsed = json.loads(text, object_pairs_hook=_json_object)
-        except ValueError as error:
-            raise ValidationError(f"invalid JSON: {error}") from error
+        except ValueError:
+            raise ValidationError("invalid JSON input") from None
         records = [parsed] if isinstance(parsed, dict) else parsed
         if not isinstance(records, list) or not records:
             raise ValidationError("JSON must contain an object or a non-empty array of objects")
