@@ -227,9 +227,9 @@ def create_app(storage=None, database=None, ingest_token=None):
             cleaned_records = _clean_records(records)
             if not cleaned_records:
                 raise ValidationError("no records remain after removing null or blank values")
-        except ValidationError as error:
+        except ValidationError:
             logger.warning("Rejected ingestion request")
-            return jsonify({"error": str(error)}), 400
+            return jsonify({"error": "invalid ingestion request"}), 400
 
         ingestion_id = str(uuid.uuid4())
         raw_key = f"raw/{ingestion_id}.{file_format}"
